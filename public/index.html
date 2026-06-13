@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Festa Junina 2026 · SENAI Sunji Nishimura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lobster&family=Caveat:wght@700;800&family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ================================================
+         RESET & TOKENS
+      ================================================ */
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        /* Palette — noite de arraial */
+        --bg-dark:        #090400;
+        --bg-mid:         #120800;
+        --bg-card:        #1d1000;
+        --fire-red:       #e8431a;
+        --fire-orange:    #ff6b1a;
+        --fire-yellow:    #f5c518;
+        --accent-amber:   #e08b00;
+        --text-light:     #fef8ec;
+        --text-muted:     #c49a6c;
+        --border:         rgba(245, 197, 24, 0.18);
+        --border-hover:   rgba(245, 197, 24, 0.55);
+
+        /* Flag palette */
+        --f1: #e63946; --f2: #f4d03f; --f3: #2196f3;
+        --f4: #4caf50; --f5: #9c27b0; --f6: #ff9800;
+        --f7: #00bcd4; --f8: #ff4081;
+      }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        font-family: 'Nunito', sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-light);
+        overflow-x: hidden;
+        line-height: 1.65;
+      }
+
+      /* ================================================
+         NAVIGATION
+      ================================================ */
+      nav {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 900;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 2.5rem;
+        background: rgba(9, 4, 0, 0.82);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav__logo {
+        font-family: 'Lobster', cursive;
+        font-size: 1.45rem;
+        color: var(--fire-yellow);
+        text-decoration: none;
+        letter-spacing: 0.01em;
+      }
+
+      .nav__links {
+        display: flex;
+        gap: 2.2rem;
+        list-style: none;
+      }
+
+      .nav__links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        transition: color 0.25s;
+      }
+
+      .nav__links a:hover { color: var(--fire-yellow); }
+
+      /* ================================================
+         HERO
+      ================================================ */
+      #hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 7rem 1.5rem 4rem;
+        overflow: hidden;
+      }
+
+      /* Sky */
+      .hero__sky {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 50% 85%,
+          #3a0f00 0%, #1a0600 35%, #0b0210 70%, #050008 100%);
+      }
+
+      /* Stars */
+      .hero__stars { position: absolute; inset: 0; overflow: hidden; }
+
+      .star {
+        position: absolute;
+        background: #fff;
+        border-radius: 50%;
+        animation: twinkle var(--d, 2.4s) ease-in-out infinite;
+      }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.15; transform: scale(0.7); }
+        50%       { opacity: 1;    transform: scale(1.3); }
+      }
+
+      /* Bandeirinhas */
+      .hero__flags {
+        position: absolute;
+        top: 64px;
+        left: 0; right: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      .flags__row {
+        position: relative;
+        height: 44px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 3px;
+        overflow: hidden;
+        padding: 0 8px;
+      }
+
+      .flags__row::before {              /* string */
+        content: '';
+        position: absolute;
+        top: 1px;
+        left: 0; right: 0;
+        height: 1.5px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(160, 100, 30, 0.8) 8%,
+          rgba(160, 100, 30, 0.8) 92%,
+          transparent
+        );
+      }
+
+      .flag {
+        width: 18px;
+        height: 26px;
+        flex-shrink: 0;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top center;
+        animation: sway var(--sw, 2.6s) ease-in-out infinite;
+      }
+
+      @keyframes sway {
+        0%, 100% { transform: rotate(-9deg); }
+        50%       { transform: rotate(9deg);  }
+      }
+
+      /* Hero content */
+      .hero__content {
+        position: relative;
+        z-index: 20;
+        max-width: 860px;
+      }
+
+      .hero__tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: 'Caveat', cursive;
+        font-size: 1.25rem;
+        color: var(--fire-yellow);
+        background: rgba(245, 197, 24, 0.1);
+        border: 1px solid rgba(245, 197, 24, 0.35);
+        padding: 0.3rem 1.2rem;
+        border-radius: 100px;
+        margin-bottom: 1.6rem;
+        letter-spacing: 0.02em;
+      }
+
+      .hero__title {
+        font-family: 'Lobster', cursive;
+        font-size: clamp(3.8rem, 12vw, 8rem);
+        line-height: 0.95;
+        color: var(--text-light);
+        text-shadow: 0 0 50px rgba(255, 107, 26, 0.55), 0 4px 16px rgba(0,0,0,0.6);
+        margin-bottom: 0.2em;
+      }
+
+      .hero__title .year {
+        display: block;
+        color: var(--fire-yellow);
+        font-size: 0.55em;
+        text-shadow: 0 0 60px rgba(245, 197, 24, 0.8);
+        letter-spacing: 0.04em;
+      }
+
+      .hero__sub {
+        font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+        color: var(--text-muted);
+        margin: 1.2rem auto 2.2rem;
+        max-width: 540px;
+        font-weight: 400;
+      }
+
+      .hero__badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background: var(--fire-orange);
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.05rem;
+        padding: 0.8rem 2.2rem;
+        border-radius: 100px;
+        box-shadow: 0 0 36px rgba(255, 107, 26, 0.55);
+        letter-spacing: 0.01em;
+      }
+
+      /* Fogueira */
+      .hero__fire {
+        position: relative;
+        z-index: 20;
+        margin-top: 2rem;
+      }
+
+      .fire__glow {
+        position: absolute;
+        bottom: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 160px; height: 70px;
+        background: radial-gradient(ellipse, rgba(255, 107, 26, 0.5) 0%, transparent 70%);
+        animation: glowPulse 1.6s ease-in-out infinite;
+        border-radius: 50%;
+      }
+
+      @keyframes glowPulse {
+        0%, 100% { opacity: 0.55; transform: translateX(-50%) scaleX(1);   }
+        50%       { opacity: 1;    transform: translateX(-50%) scaleX(1.25); }
+      }
+
+      .flame {
+        animation: flicker var(--sp, 0.85s) ease-in-out infinite alternate;
+        transform-origin: 50% 100%;
+      }
+
+      @keyframes flicker {
+        0%   { transform: scaleY(1)    scaleX(1)    skewX(0deg);   }
+        30%  { transform: scaleY(1.08) scaleX(0.93) skewX(-2deg);  }
+        60%  { transform: scaleY(0.94) scaleX(1.06) skewX(2deg);   }
+        100% { transform: scaleY(1.04) scaleX(0.96) skewX(-1deg);  }
+      }
+
+      @keyframes sparkFloat {
+        0%   { opacity: 0.9; transform: translateY(0)   scale(1);   }
+        100% { opacity: 0;   transform: translateY(-55px) scale(0); }
+      }
+
+      /* ================================================
+         COUNTDOWN
+      ================================================ */
+      #countdown {
+        position: relative;
+        z-index: 20;
+        padding: 2.8rem 1.5rem;
+        background: rgba(25, 14, 0, 0.7);
+        backdrop-filter: blur(6px);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .countdown__label {
+        text-align: center;
+        font-family: 'Caveat', cursive;
+        font-size: 1.4rem;
+        color: var(--fire-yellow);
+        margin-bottom: 1.8rem;
+        letter-spacing: 0.02em;
+      }
+
+      .countdown__grid {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .cd-unit { text-align: center; min-width: 90px; }
+
+      .cd-value {
+        display: block;
+        font-family: 'Lobster', cursive;
+        font-size: clamp(3rem, 8vw, 4.5rem);
+        color: var(--fire-yellow);
+        line-height: 1;
+        text-shadow: 0 0 22px rgba(245, 197, 24, 0.5);
+      }
+
+      .cd-name {
+        display: block;
+        margin-top: 0.3rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--text-muted);
+      }
+
+      /* ================================================
+         SECTION BASE
+      ================================================ */
+      .sec { padding: 5.5rem 1.5rem; }
+
+      .sec--dark { background: var(--bg-dark); }
+      .sec--mid  { background: var(--bg-mid);  }
+
+      .inner { max-width: 1100px; margin: 0 auto; }
+
+      .sec__eye {
+        display: block;
+        font-family: 'Caveat', cursive;
+        font-size: 1.2rem;
+        color: var(--fire-orange);
+        margin-bottom: 0.4rem;
+      }
+
+      .sec__title {
+        font-family: 'Lobster', cursive;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        color: var(--text-light);
+        margin-bottom: 0.9rem;
+        line-height: 1.1;
+      }
+
+      .sec__rule {
+        width: 56px; height: 3px;
+        background: var(--fire-yellow);
+        border-radius: 2px;
+        margin-bottom: 2.8rem;
+      }
+
+      /* ================================================
+         SOBRE
+      ================================================ */
+      .sobre__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .sobre__text p {
+        color: var(--text-muted);
+        margin-bottom: 1.1rem;
+        font-size: 1.03rem;
+        line-height: 1.85;
+      }
+
+      .sobre__cards { display: flex; flex-direction: column; gap: 1.1rem; }
+
+      .info-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1rem 1.2rem;
+        transition: border-color 0.28s, transform 0.28s;
+      }
+
+      .info-card:hover {
+        border-color: var(--border-hover);
+        transform: translateX(8px);
+      }
+
+      .info-card__icon { font-size: 1.9rem; flex-shrink: 0; }
+
+      .info-card__title {
+        display: block;
+        color: var(--text-light);
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+
+      .info-card__sub {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+
+      /* ================================================
+         PROGRAMAÇÃO — timeline
+      ================================================ */
+      .timeline {
+        position: relative;
+        max-width: 620px;
+        padding-left: 1.8rem;
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 6px; bottom: 0;
+        width: 2px;
+        background: linear-gradient(to bottom,
+          var(--fire-yellow), var(--fire-orange), transparent);
+      }
+
+      .tl-item {
+        position: relative;
+        padding: 0 0 2.4rem 2rem;
+      }
+
+      .tl-dot {
+        position: absolute;
+        left: -2.35rem; top: 4px;
+        width: 13px; height: 13px;
+        border-radius: 50%;
+        background: var(--fire-yellow);
+        border: 2.5px solid var(--bg-dark);
+        box-shadow: 0 0 10px rgba(245, 197, 24, 0.5);
+      }
+
+      .tl-time {
+        font-family: 'Caveat', cursive;
+        font-size: 1.05rem;
+        color: var(--fire-yellow);
+        font-weight: 700;
+      }
+
+      .tl-event {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--text-light);
+        margin: 0.1rem 0 0.1rem;
+      }
+
+      .tl-desc {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      /* ================================================
+         ATRAÇÕES
+      ================================================ */
+      .atracoes__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+        gap: 1.4rem;
+      }
+
+      .at-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 2rem 1.4rem;
+        text-align: center;
+        transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        cursor: default;
+      }
+
+      .at-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--border-hover);
+        box-shadow: 0 16px 48px rgba(245, 197, 24, 0.08);
+      }
+
+      .at-card__emoji { font-size: 2.8rem; display: block; margin-bottom: 1rem; }
+
+      .at-card__name {
+        font-weight: 800;
+        font-size: 0.97rem;
+        color: var(--text-light);
+        margin-bottom: 0.45rem;
+      }
+
+      .at-card__desc {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Comidas scroll */
+      .comidas__title {
+        font-family: 'Lobster', cursive;
+        font-size: 1.8rem;
+        color: var(--text-light);
+        margin: 3.2rem 0 1.1rem;
+      }
+
+      .comidas__scroll {
+        display: flex;
+        gap: 0.7rem;
+        overflow-x: auto;
+        padding-bottom: 0.6rem;
+        scrollbar-width: thin;
+        scrollbar-color: var(--fire-orange) transparent;
+      }
+
+      .comida-tag {
+        flex-shrink: 0;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        padding: 0.45rem 1.1rem;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+        transition: background 0.22s, color 0.22s, border-color 0.22s;
+        cursor: default;
+      }
+
+      .comida-tag:hover {
+        background: rgba(245, 197, 24, 0.1);
+        color: var(--fire-yellow);
+        border-color: rgba(245, 197, 24, 0.5);
+      }
+
+      /* ================================================
+         LOCAL
+      ================================================ */
+      .local__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+
+      .local__list { list-style: none; display: flex; flex-direction: column; gap: 1.6rem; }
+
+      .local__item { display: flex; gap: 1rem; align-items: flex-start; }
+
+      .local__icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+
+      .local__meta-key {
+        display: block;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--fire-orange);
+        font-weight: 700;
+        margin-bottom: 0.1rem;
+      }
+
+      .local__meta-val {
+        font-size: 0.97rem;
+        font-weight: 700;
+        color: var(--text-light);
+      }
+
+      .local__map {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        height: 320px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.9rem;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .local__map::before {       /* decorative shimmer */
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 50% 50%,
+          rgba(255, 107, 26, 0.06) 0%, transparent 70%);
+      }
+
+      .local__map-emoji { font-size: 3.5rem; }
+
+      .local__map-name {
+        font-weight: 800;
+        font-size: 1.05rem;
+        color: var(--text-light);
+        text-align: center;
+        line-height: 1.3;
+      }
+
+      /* ================================================
+         CTA BANNER
+      ================================================ */
+      #cta {
+        background: linear-gradient(135deg, #1c0a00, #0d0500);
+        text-align: center;
+        padding: 5.5rem 1.5rem;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        position: relative;
+        overflow: hidden;
+      }
+
+      #cta::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 50% 60%,
+          rgba(255, 107, 26, 0.12) 0%, transparent 65%);
+        pointer-events: none;
+      }
+
+      .cta__title {
+        position: relative;
+        font-family: 'Lobster', cursive;
+        font-size: clamp(2.6rem, 7vw, 4.2rem);
+        color: var(--text-light);
+        margin-bottom: 0.9rem;
+        text-shadow: 0 0 30px rgba(255, 107, 26, 0.35);
+      }
+
+      .cta__sub {
+        position: relative;
+        color: var(--text-muted);
+        font-size: 1.08rem;
+        max-width: 580px;
+        margin: 0 auto 2.4rem;
+        line-height: 1.75;
+      }
+
+      .cta__sub strong { color: var(--fire-yellow); }
+
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.95rem;
+        padding: 0.95rem 2.6rem;
+        border-radius: 100px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        position: relative;
+      }
+
+      .btn--primary {
+        background: var(--fire-yellow);
+        color: #0d0500;
+        box-shadow: 0 0 32px rgba(245, 197, 24, 0.35);
+      }
+
+      .btn--primary:hover {
+        transform: scale(1.06);
+        box-shadow: 0 0 52px rgba(245, 197, 24, 0.55);
+      }
+
+      /* ================================================
+         FOOTER
+      ================================================ */
+      footer {
+        background: var(--bg-mid);
+        border-top: 1px solid var(--border);
+        padding: 2.2rem 1.5rem;
+        text-align: center;
+      }
+
+      .footer__logo {
+        font-family: 'Lobster', cursive;
+        font-size: 1.5rem;
+        color: var(--fire-yellow);
+        margin-bottom: 0.4rem;
+      }
+
+      .footer__line {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        line-height: 1.8;
+      }
+
+      .footer__copy {
+        margin-top: 0.5rem;
+        color: var(--text-muted);
+        font-size: 0.72rem;
+        opacity: 0.45;
+      }
+
+      /* ================================================
+         RESPONSIVE
+      ================================================ */
+      @media (max-width: 820px) {
+        .nav__links { display: none; }
+
+        .sobre__grid,
+        .local__grid  { grid-template-columns: 1fr; gap: 2.4rem; }
+
+        .countdown__grid { gap: 1.2rem; }
+        .cd-unit { min-width: 70px; }
+      }
+
+      @media (max-width: 460px) {
+        .hero__badge { font-size: 0.9rem; padding: 0.7rem 1.4rem; }
+        .atracoes__grid { grid-template-columns: 1fr 1fr; }
+      }
+
+      /* ================================================
+         SCROLL REVEAL base state (JS will animate)
+      ================================================ */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ================================================
+         NAVIGATION
+    ================================================ -->
+    <nav aria-label="Navegação principal">
+      <a href="#hero" class="nav__logo">🎪 Festa Junina</a>
+      <ul class="nav__links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#programacao">Programação</a></li>
+        <li><a href="#atracoes">Atrações</a></li>
+        <li><a href="#local">Local</a></li>
+      </ul>
+    </nav>
+
+    <!-- ================================================
+         HERO
+    ================================================ -->
+    <section id="hero" aria-label="Cabeçalho principal">
+      <div class="hero__sky"></div>
+      <div class="hero__stars" id="js-stars"></div>
+
+      <!-- Bandeirinhas -->
+      <div class="hero__flags" aria-hidden="true">
+        <div class="flags__row" id="js-flags-1"></div>
+        <div class="flags__row" id="js-flags-2"></div>
+        <div class="flags__row" id="js-flags-3"></div>
+      </div>
+
+      <!-- Main content -->
+      <div class="hero__content">
+        <div class="hero__tag">🏫 SENAI Sunji Nishimura · Pompeia, SP</div>
+
+        <h1 class="hero__title">
+          Festa Junina
+          <span class="year">2026</span>
+        </h1>
+
+        <p class="hero__sub">
+          Uma noite de forró, quadrilha, quitutes típicos e muita alegria<br>
+          no coração do arraial junino da nossa escola!
+        </p>
+
+        <div class="hero__badge" role="status">
+          📅&nbsp; 20 de Junho de 2026 &nbsp;·&nbsp; A partir das 18h
+        </div>
+
+        <!-- Fogueira SVG -->
+        <div class="hero__fire" aria-hidden="true">
+          <div class="fire__glow"></div>
+          <svg
+            width="130" height="120"
+            viewBox="0 0 130 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Toras -->
+            <rect x="18" y="98" width="78" height="11" rx="5.5" fill="#6b3a1f"
+              transform="rotate(-14 18 98)"/>
+            <rect x="32" y="98" width="78" height="11" rx="5.5" fill="#5a2f15"
+              transform="rotate(14 110 98)"/>
+            <!-- Brasa -->
+            <ellipse cx="65" cy="106" rx="38" ry="9" fill="#ff4500" opacity="0.35"/>
+
+            <!-- Chama de fundo -->
+            <path class="flame" style="--sp: 1.15s"
+              d="M65 102 C42 80 38 55 54 32 C49 52 60 58 65 48 C70 58 81 52 76 32 C92 55 88 80 65 102Z"
+              fill="#ff4500" opacity="0.5"/>
+
+            <!-- Chama principal -->
+            <path class="flame" style="--sp: 0.82s"
+              d="M65 102 C46 84 42 64 52 42 C49 60 57 64 65 54 C73 64 81 60 78 42 C88 64 84 84 65 102Z"
+              fill="#ff6b1a" opacity="0.85"/>
+
+            <!-- Chama interior -->
+            <path class="flame" style="--sp: 0.65s"
+              d="M65 102 C53 88 50 74 56 58 C54 70 60 74 65 66 C70 74 76 70 74 58 C80 74 77 88 65 102Z"
+              fill="#f5c518"/>
+
+            <!-- Faíscas -->
+            <circle cx="50" cy="38" r="2.2" fill="#f5c518" opacity="0.8"
+              style="animation: sparkFloat 2s ease-out infinite 0s"/>
+            <circle cx="76" cy="30" r="1.8" fill="#ff8c42" opacity="0.7"
+              style="animation: sparkFloat 2.4s ease-out infinite 0.5s"/>
+            <circle cx="60" cy="22" r="1.6" fill="#f5c518" opacity="0.9"
+              style="animation: sparkFloat 1.7s ease-out infinite 0.9s"/>
+            <circle cx="82" cy="44" r="1.4" fill="#ff6b1a" opacity="0.6"
+              style="animation: sparkFloat 2.1s ease-out infinite 0.3s"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         COUNTDOWN
+    ================================================ -->
+    <div id="countdown" aria-label="Contagem regressiva">
+      <p class="countdown__label">✨ Faltam para a festa ✨</p>
+      <div class="countdown__grid">
+        <div class="cd-unit">
+          <span class="cd-value" id="cd-days">--</span>
+          <span class="cd-name">Dias</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-value" id="cd-hours">--</span>
+          <span class="cd-name">Horas</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-value" id="cd-mins">--</span>
+          <span class="cd-name">Minutos</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-value" id="cd-secs">--</span>
+          <span class="cd-name">Segundos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================
+         SOBRE
+    ================================================ -->
+    <section class="sec sec--mid" id="sobre" aria-label="Sobre o evento">
+      <div class="inner">
+        <div class="sobre__grid">
+          <div class="sobre__text">
+            <span class="sec__eye">Sobre o Evento</span>
+            <h2 class="sec__title">Uma noite de arraial no coração de Pompeia</h2>
+            <div class="sec__rule"></div>
+            <p>
+              A Escola SENAI Sunji Nishimura convida alunos, familiares, professores e toda a
+              comunidade de Pompeia para celebrar as tradições do São João com muita música,
+              dança e sabor!
+            </p>
+            <p>
+              Uma noite especial que reúne gerações, fortalece laços e celebra a riqueza da
+              cultura popular brasileira. Traje caipira é bem-vindo — e muito incentivado!
+            </p>
+            <p>
+              Entrada gratuita para todos. Venha criar memórias que vão durar muito mais do
+              que uma noite de junho.
+            </p>
+          </div>
+
+          <div class="sobre__cards">
+            <div class="info-card reveal">
+              <span class="info-card__icon">📍</span>
+              <div>
+                <span class="info-card__title">Local</span>
+                <span class="info-card__sub">SENAI Sunji Nishimura — Pompeia, SP</span>
+              </div>
+            </div>
+            <div class="info-card reveal">
+              <span class="info-card__icon">📅</span>
+              <div>
+                <span class="info-card__title">Data</span>
+                <span class="info-card__sub">Sábado, 20 de Junho de 2026</span>
+              </div>
+            </div>
+            <div class="info-card reveal">
+              <span class="info-card__icon">🕕</span>
+              <div>
+                <span class="info-card__title">Horário</span>
+                <span class="info-card__sub">Das 18h00 às 22h30</span>
+              </div>
+            </div>
+            <div class="info-card reveal">
+              <span class="info-card__icon">🎟️</span>
+              <div>
+                <span class="info-card__title">Entrada</span>
+                <span class="info-card__sub">Gratuita · Aberta à comunidade</span>
+              </div>
+            </div>
+            <div class="info-card reveal">
+              <span class="info-card__icon">👒</span>
+              <div>
+                <span class="info-card__title">Traje</span>
+                <span class="info-card__sub">Caipira opcional — Concurso de fantasias!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         PROGRAMAÇÃO
+    ================================================ -->
+    <section class="sec sec--dark" id="programacao" aria-label="Programação">
+      <div class="inner">
+        <span class="sec__eye">Agenda da Noite</span>
+        <h2 class="sec__title">Programação</h2>
+        <div class="sec__rule"></div>
+
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-time">18h00</div>
+            <div class="tl-event">🎪 Abertura dos Portões</div>
+            <div class="tl-desc">Recepção e boas-vindas a alunos, famílias e visitantes</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-time">18h30</div>
+            <div class="tl-event">💒 Casamento Caipira</div>
+            <div class="tl-desc">Esquete teatral divertida com o casal mais animado do sertão</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-time">19h00</div>
+            <div class="tl-event">💃 Quadrilha das Turmas</div>
+            <div class="tl-desc">Competição de quadrilha entre as turmas da escola</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-time">19h50</div>
+            <div class="tl-event">🏆 Premiação de Fantasias</div>
+            <div class="tl-desc">Escolha do melhor traje caipira — feminino e masculino</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-time">20h20</div>
+            <div class="tl-event">🎵 Show de Forró ao Vivo</div>
+            <div class="tl-desc">Banda ao vivo com forró pé-de-serra, baião e xote</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-time">21h30</div>
+            <div class="tl-event">🕺 Forró Livre na Pista</div>
+            <div class="tl-desc">Abra o coração e dance até as últimas músicas da noite</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="tl-time">22h30</div>
+            <div class="tl-event">🎆 Encerramento</div>
+            <div class="tl-desc">Agradecimentos e até a próxima festa!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         ATRAÇÕES
+    ================================================ -->
+    <section class="sec sec--mid" id="atracoes" aria-label="Atrações">
+      <div class="inner">
+        <span class="sec__eye">O que esperar</span>
+        <h2 class="sec__title">Atrações &amp; Diversão</h2>
+        <div class="sec__rule"></div>
+
+        <div class="atracoes__grid">
+          <div class="at-card reveal">
+            <span class="at-card__emoji">💃</span>
+            <div class="at-card__name">Quadrilha</div>
+            <div class="at-card__desc">
+              Turmas se enfrentam em coreografias animadas ao som do marcador de quadrilha.
+            </div>
+          </div>
+          <div class="at-card reveal">
+            <span class="at-card__emoji">🎸</span>
+            <div class="at-card__name">Forró ao Vivo</div>
+            <div class="at-card__desc">
+              Banda local com sanfona, zabumba e triângulo. Pista aberta para todo mundo dançar.
+            </div>
+          </div>
+          <div class="at-card reveal">
+            <span class="at-card__emoji">🎡</span>
+            <div class="at-card__name">Brincadeiras Típicas</div>
+            <div class="at-card__desc">
+              Argola, pescaria, corrida do saco, tiro ao alvo e muito mais para todas as idades.
+            </div>
+          </div>
+          <div class="at-card reveal">
+            <span class="at-card__emoji">🤠</span>
+            <div class="at-card__name">Concurso Caipira</div>
+            <div class="at-card__name"></div>
+            <div class="at-card__desc">
+              Vista o chapéu de palha e xadrez. Concorra ao prêmio de melhor fantasia da noite.
+            </div>
+          </div>
+          <div class="at-card reveal">
+            <span class="at-card__emoji">🔥</span>
+            <div class="at-card__name">Fogueira Central</div>
+            <div class="at-card__desc">
+              A fogueira tradicional no centro do pátio trazendo todo o calor do São João.
+            </div>
+          </div>
+          <div class="at-card reveal">
+            <span class="at-card__emoji">📸</span>
+            <div class="at-card__name">Espaço Fotográfico</div>
+            <div class="at-card__desc">
+              Cenário decorado com bandeirinhas, palha e barril para fotos inesquecíveis.
+            </div>
+          </div>
+        </div>
+
+        <!-- Comidas -->
+        <p class="comidas__title">🌽 Comidas &amp; Quitutes Típicos</p>
+        <div class="comidas__scroll" aria-label="Lista de comidas típicas">
+          <span class="comida-tag">🌽 Milho Cozido</span>
+          <span class="comida-tag">🍮 Pamonha</span>
+          <span class="comida-tag">🍚 Canjica</span>
+          <span class="comida-tag">🍬 Pé-de-Moleque</span>
+          <span class="comida-tag">🥜 Amendoim Torrado</span>
+          <span class="comida-tag">🥞 Bolo de Milho</span>
+          <span class="comida-tag">🫙 Doce de Leite</span>
+          <span class="comida-tag">🍩 Bolo de Fubá</span>
+          <span class="comida-tag">🥤 Quentão</span>
+          <span class="comida-tag">🍶 Licor Caseiro</span>
+          <span class="comida-tag">🍢 Paçoca</span>
+          <span class="comida-tag">🧁 Cural</span>
+          <span class="comida-tag">🫙 Cocada</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         LOCAL
+    ================================================ -->
+    <section class="sec sec--dark" id="local" aria-label="Local do evento">
+      <div class="inner">
+        <div class="local__grid">
+          <div>
+            <span class="sec__eye">Como Chegar</span>
+            <h2 class="sec__title">Local do Evento</h2>
+            <div class="sec__rule"></div>
+
+            <ul class="local__list">
+              <li class="local__item reveal">
+                <span class="local__icon">🏫</span>
+                <div>
+                  <span class="local__meta-key">Escola</span>
+                  <span class="local__meta-val">SENAI Sunji Nishimura</span>
+                </div>
+              </li>
+              <li class="local__item reveal">
+                <span class="local__icon">📍</span>
+                <div>
+                  <span class="local__meta-key">Cidade</span>
+                  <span class="local__meta-val">Pompeia — SP</span>
+                </div>
+              </li>
+              <li class="local__item reveal">
+                <span class="local__icon">📅</span>
+                <div>
+                  <span class="local__meta-key">Data</span>
+                  <span class="local__meta-val">Sábado, 20 de Junho de 2026</span>
+                </div>
+              </li>
+              <li class="local__item reveal">
+                <span class="local__icon">🕕</span>
+                <div>
+                  <span class="local__meta-key">Horário</span>
+                  <span class="local__meta-val">18h00 às 22h30</span>
+                </div>
+              </li>
+              <li class="local__item reveal">
+                <span class="local__icon">🎟️</span>
+                <div>
+                  <span class="local__meta-key">Ingresso</span>
+                  <span class="local__meta-val">Entrada Gratuita</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="local__map reveal" role="img" aria-label="Localização da escola">
+            <span class="local__map-emoji">🗺️</span>
+            <span class="local__map-name">SENAI Sunji Nishimura<br>Pompeia · São Paulo</span>
+            <span style="font-size:0.8rem; color: var(--text-muted)">
+              Escola de Educação Profissional
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+         CTA
+    ================================================ -->
+    <section id="cta" aria-label="Chamada para ação">
+      <h2 class="cta__title">Não perca essa festa! 🎉</h2>
+      <p class="cta__sub">
+        Marque no calendário: <strong>20 de Junho de 2026</strong>.<br>
+        Venha com a família, dance forró e faça parte desta noite inesquecível.
+      </p>
+      <a href="#sobre" class="btn btn--primary">🤠 Ver a programação completa</a>
+    </section>
+
+    <!-- ================================================
+         FOOTER
+    ================================================ -->
+    <footer>
+      <div class="footer__logo">🎪 Festa Junina SENAI 2026</div>
+      <p class="footer__line">
+        SENAI Sunji Nishimura · Pompeia, São Paulo<br>
+        20 de Junho de 2026 · 18h00 — 22h30
+      </p>
+      <p class="footer__copy">Realização: SENAI Sunji Nishimura — Todos os direitos reservados.</p>
+    </footer>
+
+
+    <!-- ================================================
+         INLINE ANIMATION KEYFRAME (sparks)
+    ================================================ -->
+    <style>
+      @keyframes sparkFloat {
+        0%   { opacity: 0.9; transform: translateY(0)    scale(1);   }
+        100% { opacity: 0;   transform: translateY(-60px) scale(0.1); }
+      }
+    </style>
+
+
+    <!-- ================================================
+         JAVASCRIPT
+    ================================================ -->
+    <script>
+      /* ------------------------------------------------
+         1. STARS
+      ------------------------------------------------ */
+      (function generateStars() {
+        const container = document.getElementById('js-stars');
+        const STAR_COUNT = 140;
+
+        for (let i = 0; i < STAR_COUNT; i++) {
+          const el = document.createElement('div');
+          el.className = 'star';
+          const size = (Math.random() * 2.8 + 0.6).toFixed(1);
+          el.style.cssText = [
+            `width:${size}px`,
+            `height:${size}px`,
+            `top:${(Math.random() * 100).toFixed(2)}%`,
+            `left:${(Math.random() * 100).toFixed(2)}%`,
+            `--d:${(Math.random() * 3 + 1).toFixed(2)}s`,
+            `animation-delay:${(Math.random() * 5).toFixed(2)}s`
+          ].join(';');
+          container.appendChild(el);
+        }
+      })();
+
+
+      /* ------------------------------------------------
+         2. BANDEIRINHAS
+      ------------------------------------------------ */
+      (function generateFlags() {
+        const COLORS = [
+          '#e63946', '#f4d03f', '#2196f3',
+          '#4caf50', '#9c27b0', '#ff9800',
+          '#00bcd4', '#ff4081'
+        ];
+        const ROWS     = ['js-flags-1', 'js-flags-2', 'js-flags-3'];
+        const PER_ROW  = 52;
+
+        ROWS.forEach((id, rowIdx) => {
+          const row = document.getElementById(id);
+          if (!row) return;
+
+          for (let i = 0; i < PER_ROW; i++) {
+            const flag = document.createElement('div');
+            flag.className = 'flag';
+
+            const colorOffset = (i + rowIdx * 3) % COLORS.length;
+            const swayDur     = (2.2 + Math.random() * 1.6).toFixed(2);
+            const swayDelay   = (i * 0.12 + rowIdx * 0.4).toFixed(2);
+
+            flag.style.cssText = [
+              `background:${COLORS[colorOffset]}`,
+              `--sw:${swayDur}s`,
+              `animation-delay:${swayDelay}s`
+            ].join(';');
+
+            row.appendChild(flag);
+          }
+        });
+      })();
+
+
+      /* ------------------------------------------------
+         3. COUNTDOWN TIMER
+      ------------------------------------------------ */
+      (function initCountdown() {
+        const TARGET = new Date('2026-06-20T18:00:00');
+
+        const elDays  = document.getElementById('cd-days');
+        const elHours = document.getElementById('cd-hours');
+        const elMins  = document.getElementById('cd-mins');
+        const elSecs  = document.getElementById('cd-secs');
+
+        function pad(n) {
+          return String(n).padStart(2, '0');
+        }
+
+        function tick() {
+          const diff = TARGET - Date.now();
+
+          if (diff <= 0) {
+            elDays.textContent  = '🎉';
+            elHours.textContent = '00';
+            elMins.textContent  = '00';
+            elSecs.textContent  = '00';
+            return; // stop ticking
+          }
+
+          const totalSecs = Math.floor(diff / 1000);
+          const days  = Math.floor(totalSecs / 86400);
+          const hours = Math.floor((totalSecs % 86400) / 3600);
+          const mins  = Math.floor((totalSecs % 3600)  / 60);
+          const secs  = totalSecs % 60;
+
+          elDays.textContent  = pad(days);
+          elHours.textContent = pad(hours);
+          elMins.textContent  = pad(mins);
+          elSecs.textContent  = pad(secs);
+
+          setTimeout(tick, 1000);
+        }
+
+        tick();
+      })();
+
+
+      /* ------------------------------------------------
+         4. SCROLL REVEAL
+      ------------------------------------------------ */
+      (function initReveal() {
+        const targets = document.querySelectorAll('.reveal');
+
+        if (!window.IntersectionObserver) {
+          // Fallback: show everything immediately
+          targets.forEach(el => el.classList.add('visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target); // fire once
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        targets.forEach(el => observer.observe(el));
+      })();
+
+
+      /* ------------------------------------------------
+         5. NAVBAR SCROLL SHADOW
+      ------------------------------------------------ */
+      (function initNav() {
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 40) {
+            nav.style.boxShadow = '0 4px 24px rgba(0,0,0,0.5)';
+          } else {
+            nav.style.boxShadow = 'none';
+          }
+        }, { passive: true });
+      })();
+    </script>
+
+  </body>
+</html>

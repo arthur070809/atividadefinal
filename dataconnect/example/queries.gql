@@ -1,0 +1,31 @@
+mutation CreateEvent($title: String!, $eventDate: Timestamp!, $location: String!) @auth(level: USER) {
+  event_insert(data: {title: $title, eventDate: $eventDate, location: $location})
+}
+
+mutation RegisterGuest($name: String!, $email: String!, $eventId: UUID!, $rsvpStatusId: UUID!) @auth(level: USER) {
+  guest_insert(data: {name: $name, email: $email, eventId: $eventId, rsvpStatusId: $rsvpStatusId, confirmedAt_expr: "request.time"})
+}
+
+query ListEvents @auth(level: PUBLIC) {
+  events {
+    title
+    eventDate
+    location
+    maxCapacity
+  }
+}
+
+query GetGuestDetails($id: UUID!) @auth(level: USER) {
+  guest(id: $id) {
+    name
+    email
+    confirmedAt
+    dietaryRestrictions
+    event {
+      title
+    }
+    rsvpStatus {
+      statusName
+    }
+  }
+}

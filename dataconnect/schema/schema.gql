@@ -1,0 +1,25 @@
+type Event @table {
+  title: String!
+  eventDate: Timestamp!
+  location: String!
+  description: String
+  maxCapacity: Int
+}
+
+type RSVPStatus @table {
+  statusName: String!
+}
+
+type Guest @table {
+  name: String!
+  email: String!
+  confirmedAt: Timestamp!
+  dietaryRestrictions: String
+  event: Event!
+  rsvpStatus: RSVPStatus!
+}
+
+type GuestCompanion @table {
+  name: String!
+  guest: Guest!
+}
